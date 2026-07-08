@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng Ký Tài Khoản – UmiaGame Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html#home" class="logo">
+        <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+      </a>
+      <div class="auth-buttons" style="margin-left: auto;">
+        <button class="btn-ghost" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Về trang chủ</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="register" class="register-section reveal-section" style="padding-top: 120px; min-height: 80vh;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-user-plus"></i> Thành viên</span>
+        <h2 class="section-title">Đăng Ký <span class="neon">Tài Khoản</span></h2>
+        <p class="section-desc">Đăng ký ngay để nhận 50.000 xu thưởng và ưu đãi độc quyền từ UmiaGame</p>
+      </div>
+      
+      <form class="register-form" id="umia-register-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullname">Họ và tên <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn A" autocomplete="off" />
+            <span class="form-error" id="err-fullname"></span>
+          </div>
+          <div class="form-group">
+            <label for="username">Tên đăng nhập <span class="req">*</span></label>
+            <input type="text" id="username" name="username" placeholder="gaming_pro" autocomplete="off" />
+            <span class="form-error" id="err-username"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="off" />
+            <span class="form-error" id="err-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input type="tel" id="phone" name="phone" placeholder="0912 345 678" autocomplete="off" />
+            <span class="form-error" id="err-phone"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Mật khẩu <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="password" name="password" placeholder="Tối thiểu 8 ký tự" />
+              <button type="button" class="pw-toggle" data-target="password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="err-password"></span>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Xác nhận mật khẩu <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="confirm-password" name="confirm-password" placeholder="Nhập lại mật khẩu" />
+              <button type="button" class="pw-toggle" data-target="confirm-password"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="err-confirm"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="country">Quốc gia</label>
+            <select id="country" name="country">
+              <option value="">-- Chọn quốc gia --</option>
+              <option value="vn" selected>Việt Nam</option>
+              <option value="us">Hoa Kỳ</option>
+              <option value="jp">Nhật Bản</option>
+              <option value="kr">Hàn Quốc</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fav-games">Thể loại yêu thích <span class="req">*</span></label>
+            <select id="fav-games" name="fav-games" size="4" multiple style="height: 110px;">
+              <option value="action">Action / Hành động</option>
+              <option value="rpg">RPG / Nhập vai</option>
+              <option value="fps">FPS / Bắn súng</option>
+              <option value="strategy">Strategy / Chiến thuật</option>
+            </select>
+            <span class="form-error" id="err-genres"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Giới tính</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="gender" value="male" checked /> <span>Nam</span></label>
+            <label class="radio-label"><input type="radio" name="gender" value="female" /> <span>Nữ</span></label>
+            <label class="radio-label"><input type="radio" name="gender" value="other" /> <span>Khác</span></label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 10px;">
+          <label class="checkbox-label terms-label">
+            <input type="checkbox" id="terms" name="terms" />
+            <span>Tôi đồng ý với <a href="#" class="neon">Điều khoản dịch vụ</a> <span class="req">*</span></span>
+          </label>
+          <span class="form-error" id="err-terms"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary ripple"><i class="fas fa-user-plus"></i> Tạo tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a href="index.html#home" class="logo footer-logo">
+          <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+        </a>
+        <p class="footer-about">Cửa hàng game bản quyền hàng đầu Việt Nam. Chúng tôi cung cấp hàng nghìn tựa game chính hãng với giá tốt nhất.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fs-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fs-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com" target="_blank" class="fs-btn"><i class="fab fa-github"></i></a>
+          <a href="https://youtube.com" target="_blank" class="fs-btn"><i class="fab fa-youtube"></i></a>
+          <a href="https://discord.com" target="_blank" class="fs-btn"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Danh mục</h4>
+        <ul>
+          <li><a href="index.html#hot-games">Game Hot</a></li>
+          <li><a href="index.html#new-games">Game Mới</a></li>
+          <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Hỗ trợ</h4>
+        <ul>
+          <li><a href="hotro.html">Trung tâm hỗ trợ</a></li>
+          <li><a href="#">Hướng dẫn thanh toán</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Điều khoản dịch vụ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Thông tin sinh viên</h4>
+        <ul class="student-info">
+          <li><i class="fas fa-user"></i> <strong>Họ và tên:</strong> Nguyễn Anh Tuấn</li>
+          <li><i class="fas fa-phone"></i> <strong>SDT:</strong> 0868402972</li>
+          <li><i class="fas fa-graduation-cap"></i> <strong>Lớp:</strong> CD25TKDH</li>
+          <li><i class="fas fa-map-marker-alt"></i> <strong>Địa chỉ:</strong> 12 Nguyễn Văn Bảo, Gò Vấp, TP.HCM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span class="neon">Umia Game Store</span>. Tất cả quyền được bảo lưu.</p>
+      <p>Được xây dựng với <i class="fas fa-heart" style="color:#ff4d6d"></i> cho cộng đồng game thủ Việt Nam</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth-manager.js" charset="UTF-8"></script>
+  <script src="scripts/script.js" charset="UTF-8"></script>
+  <script src="scripts/auth.js" charset="UTF-8"></script>                      
+  <script src="scripts/comon-auth-addon.js" charset="UTF-8"></script>          
+  <script src="scripts/register-handler.js" charset="UTF-8"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('umia-register-form');
+      if (!form) return;
+
+      // Xử lý bật/tắt hiển thị mật khẩu (mắt ẩn/hiện)
+      document.querySelectorAll('.pw-toggle').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetInput = document.getElementById(this.dataset.target);
+          if (!targetInput) return;
+          
+          if (targetInput.type === 'password') {
+            targetInput.type = 'text';
+            this.querySelector('i').className = 'fas fa-eye-slash';
+          } else {
+            targetInput.type = 'password';
+            this.querySelector('i').className = 'fas fa-eye';
+          }
+        });
+      });
+
+      // Lắng nghe sự kiện Submit Form
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Reset toàn bộ thông báo lỗi và trạng thái viền đỏ cũ
+        document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+        form.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+        
+        // Lấy dữ liệu thô từ các ô Input bằng ID cho an toàn tuyệt đối
+        const fullnameEl = document.getElementById('fullname');
+        const usernameEl = document.getElementById('username');
+        const emailEl = document.getElementById('email');
+        const passwordEl = document.getElementById('password');
+        const confirmEl = document.getElementById('confirm-password');
+        const favGamesEl = document.getElementById('fav-games');
+        const termsEl = document.getElementById('terms');
+
+        const fullname = fullnameEl ? fullnameEl.value.trim() : '';
+        const username = usernameEl ? usernameEl.value.trim() : '';
+        const email = emailEl ? emailEl.value.trim() : '';
+        const password = passwordEl ? passwordEl.value : '';
+        const confirm = confirmEl ? confirmEl.value : '';
+        const terms = termsEl ? termsEl.checked : false;
+
+        const genres = [];
+        if (favGamesEl) {
+          for (let i = 0; i < favGamesEl.options.length; i++) {
+            if (favGamesEl.options[i].selected) {
+              genres.push(favGamesEl.options[i].value);
+            }
+          }
+        }
+
+        let valid = true;
+
+        // 1. Kiểm tra Họ và tên
+        if (!fullname || fullname.length < 3) {
+          document.getElementById('err-fullname').textContent = 'Họ tên phải có ít nhất 3 ký tự';
+          if (fullnameEl) fullnameEl.classList.add('error');
+          valid = false;
+        }
+
+        // 2. Kiểm tra Tên đăng nhập (4-20 ký tự, không chứa ký tự đặc biệt trừ dấu gạch dưới)
+        if (!username || !/^[a-zA-Z0-9_]{4,20}$/.test(username)) {
+          document.getElementById('err-username').textContent = 'Tên đăng nhập 4–20 ký tự (chỉ dùng chữ, số, _)';
+          if (usernameEl) usernameEl.classList.add('error');
+          valid = false;
+        }
+
+        // 3. Kiểm tra Email đúng định dạng chuẩn
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('err-email').textContent = 'Địa chỉ Email không hợp lệ';
+          if (emailEl) emailEl.classList.add('error');
+          valid = false;
+        }
+
+        // 4. Kiểm tra Độ dài mật khẩu cơ bản
+        if (!password || password.length < 8) {
+          document.getElementById('err-password').textContent = 'Mật khẩu phải có độ dài ít nhất 8 ký tự';
+          if (passwordEl) passwordEl.classList.add('error');
+          valid = false;
+        }
+
+        // 5. Kiểm tra Mật khẩu nhập lại trùng khớp
+        if (password !== confirm) {
+          document.getElementById('err-confirm').textContent = 'Mật khẩu xác nhận không trùng khớp';
+          if (confirmEl) confirmEl.classList.add('error');
+          valid = false;
+        }
+
+        // 6. Kiểm tra Thể loại yêu thích (Phải chọn ít nhất 1 option)
+        if (genres.length === 0) {
+          document.getElementById('err-genres').textContent = 'Vui lòng chọn ít nhất 1 thể loại game yêu thích';
+          if (favGamesEl) favGamesEl.classList.add('error');
+          valid = false;
+        }
+
+        // 7. Kiểm tra Xác nhận Điều khoản dịch vụ
+        if (!terms) {
+          document.getElementById('err-terms').textContent = 'Bạn bắt buộc phải đồng ý với Điều khoản dịch vụ';
+          valid = false;
+        }
+
+        // Nếu dữ liệu nhập vào form không hợp lệ -> Dừng xử lý
+        if (!valid) return;
+
+        // Tiến hành gọi authManager để thực hiện logic đăng ký và lưu trữ dữ liệu
+        const result = authManager.register(fullname, username, email, password);
+
+        if (!result.success) {
+          // Báo lỗi trùng tên đăng nhập hoặc trùng email trực tiếp bằng Toast / Alert
+          if (typeof showToast === 'function') {
+            showToast('❌ ' + result.message, 'error');
+          } else {
+            alert('❌ ' + result.message);
+          }
+          return;
+        }
+
+        // Xử lý đăng ký thành công
+        if (typeof showToast === 'function') {
+          showToast('✅ Đăng ký tài khoản thành công! Nhận 50.000đ xu thưởng.', 'success');
+        } else {
+          alert('✅ Đăng ký tài khoản thành công! Chào mừng bạn đến với UmiaGame Store, hệ thống tặng bạn 50.000đ vào ví ảo.');
+        }
+        
+        // Tự động đăng nhập luôn cho người dùng bằng cách gán session vào localStorage
+        localStorage.setItem('umia_current_user', JSON.stringify(result.user));
+
+        // Delay 1.2 giây tạo hiệu ứng mượt mà trước khi chuyển hướng về lại index.html
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1200);
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UmiaGame Store – Mua Game Bản Quyền</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <span class="loader-icon"><i class="fas fa-gamepad"></i></span>
+        <span class="loader-brand">UMIA<span class="neon">GAME</span></span>
+      </div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+      <p class="loader-text">Đang tải trải nghiệm gaming...</p>
+    </div>
+  </div>
+
+  <div id="scroll-progress"></div>
+
+  <div class="promo-ticker">
+    <div class="ticker-track">
+      <span>🔥 FLASH SALE – Giảm đến 90% hôm nay!</span>
+      <span>🎮 Cyberpunk 2077 giảm 70% – Chỉ còn 3 ngày!</span>
+      <span>⚡ Miễn phí vận chuyển key cho đơn từ 200K</span>
+      <span>🏆 Đăng ký thành viên – Nhận 50K xu thưởng!</span>
+      <span>🌟 Red Dead Redemption 2 giảm 60% – Giới hạn!</span>
+      <span>💎 Mua 2 game tặng 1 – Áp dụng đến hết tháng!</span>
+      <span>🔥 FLASH SALE – Giảm đến 90% hôm nay!</span>
+      <span>🎮 Cyberpunk 2077 giảm 70% – Chỉ còn 3 ngày!</span>
+      <span>⚡ Miễn phí vận chuyển key cho đơn từ 200K</span>
+      <span>🏆 Đăng ký thành viên – Nhận 50K xu thưởng!</span>
+    </div>
+  </div>
+
+  <header id="header">
+    <div class="header-inner">
+      <a href="#home" class="logo">
+        <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+      </a>
+
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Tìm kiếm game..." autocomplete="off" />
+        <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+        <div class="search-dropdown" id="search-dropdown"></div>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-ghost" onclick="openPopup('login-popup')"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+        <button class="btn-neon" onclick="window.location.href='register.html'"><i class="fas fa-user-plus"></i> Đăng ký</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu" onclick="document.getElementById('navbar').classList.toggle('open'); this.classList.toggle('open');">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-link active">Trang chủ</a>
+      <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+      <div class="nav-dropdown">
+        <a href="allgame.html" class="nav-link">Tất cả game <i class="fas fa-chevron-down dropdown-icon"></i></a>
+        <div class="dropdown-menu">
+          <a href="allgame.html?genre=all"><i class="fas fa-th-large"></i> Tất cả</a>
+          <a href="allgame.html?genre=RPG"><i class="fas fa-shield-alt"></i> RPG / Nhập vai</a>
+          <a href="allgame.html?genre=Action"><i class="fas fa-bolt"></i> Action / Hành động</a>
+          <a href="allgame.html?genre=FPS"><i class="fas fa-crosshairs"></i> FPS / Bắn súng</a>
+          <a href="allgame.html?genre=Adventure"><i class="fas fa-compass"></i> Adventure / Phiêu lưu</a>
+          <a href="allgame.html?genre=Horror"><i class="fas fa-ghost"></i> Horror / Kinh dị</a>
+          <a href="allgame.html?genre=Strategy"><i class="fas fa-chess-knight"></i> Strategy / Chiến thuật</a>
+          <a href="allgame.html?genre=Sport"><i class="fas fa-trophy"></i> Sport / Thể thao</a>
+        </div>
+      </div>
+      <a href="khuyenmai.html" class="nav-link">Khuyến mãi</a>
+      <a href="tintuc.html" class="nav-link">Tin tức</a>
+      <a href="hotro.html" class="nav-link">Hỗ trợ</a>
+      <a href="lienhe.html" class="nav-link">Liên hệ</a>
+
+      <div class="nav-external">
+        <a href="https://store.steampowered.com" target="_blank" class="ext-link steam"><i class="fab fa-steam"></i> Steam</a>
+        <a href="https://store.epicgames.com" target="_blank" class="ext-link epic"><i class="fas fa-bolt"></i> Epic</a>
+        <a href="https://www.gog.com" target="_blank" class="ext-link gog"><i class="fas fa-gem"></i> GOG</a>
+        
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image:url('images/bg1.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('images/bg2.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('images/bg3.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('images/bg4.jpg')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="parallax-stars" id="parallax-stars"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-fire"></i> #1 Cửa Hàng Game Bản Quyền Việt Nam</div>
+      <h1 class="hero-title">
+        <span class="typing-text" id="typing-text"></span>
+      </h1>
+      <p class="hero-sub">Trải nghiệm gaming đỉnh cao với hàng nghìn tựa game bản quyền chính hãng. Key game chính thức, hỗ trợ 24/7, thanh toán an toàn.</p>
+      <div class="hero-cta">
+        <button class="btn-primary ripple" onclick="window.location.href='allgame.html'">
+          <i class="fas fa-shopping-cart"></i> Mua ngay
+        </button>
+        <button class="btn-outline ripple" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-compass"></i> Khám phá
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="50000">0</span><span>+</span><p>Khách hàng</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="5000">0</span><span>+</span><p>Tựa game</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="99">0</span><span>%</span><p>Hài lòng</p></div>
+      </div>
+    </div>
+
+    <div class="hero-dots" id="hero-dots"></div>
+    <button class="hero-arrow prev" id="hero-prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="hero-arrow next" id="hero-next"><i class="fas fa-chevron-right"></i></button>
+  </section>
+
+  <section id="categories" class="features reveal-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Tại sao chọn chúng tôi</span>
+        <h2 class="section-title">Cam Kết Của <span class="neon">UmiaGame</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal-item floating">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Game Chính Hãng 100%</h3>
+          <p>Tất cả sản phẩm đều được phân phối trực tiếp từ nhà sản xuất, đảm bảo bản quyền hợp pháp và hoạt động trọn đời.</p>
+        </div>
+        <div class="feature-card reveal-item floating" style="animation-delay:.15s">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>Hỗ Trợ 24/7</h3>
+          <p>Đội ngũ hỗ trợ chuyên nghiệp luôn sẵn sàng giải quyết mọi vấn đề của bạn mọi lúc, mọi nơi.</p>
+        </div>
+        <div class="feature-card reveal-item floating" style="animation-delay:.3s">
+          <div class="feature-icon"><i class="fas fa-lock"></i></div>
+          <h3>Thanh Toán An Toàn</h3>
+          <p>Hệ thống mã hóa SSL tiên tiến, hỗ trợ đa dạng phương thức thanh toán: Momo, VNPay, thẻ tín dụng.</p>
+        </div>
+        <div class="feature-card reveal-item floating" style="animation-delay:.45s">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Nhận Key Tức Thì</h3>
+          <p>Sau khi thanh toán thành công, key game sẽ được gửi ngay lập tức qua email và tài khoản của bạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hot-games" class="games-section reveal-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-fire"></i> Đang hot</span>
+        <h2 class="section-title">Game <span class="neon">Nổi Bật</span></h2>
+        <p class="section-desc">Những tựa game được yêu thích và mua nhiều nhất hệ thống</p>
+      </div>
+      <div class="games-grid" id="hot-games-grid"></div>
+      <div class="section-footer-btn" style="text-align: center; margin-top: 36px;">
+        <a href="allgame.html" class="btn-primary ripple" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(0, 174, 255, 0.25);">
+          <i class="fas fa-gamepad"></i> Xem Tất Cả Game <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="all-games" class="all-games-section reveal-section"></section>
+
+  <section id="news" class="news-section reveal-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-newspaper"></i> Tin tức</span>
+        <h2 class="section-title">Tin Tức <span class="neon">Gaming</span></h2>
+      </div>
+
+      <div class="news-grid" id="news-grid"></div>
+      <div class="section-footer-btn" style="text-align: center; margin-top: 36px;">
+        <a href="tintuc.html" class="btn-primary ripple" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(0, 174, 255, 0.25);">
+          <i class="fas fa-newspaper"></i> Xem Tất Cả Tin Tức <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support-section reveal-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-bolt"></i> Hỗ trợ siêu tốc</span>
+        <h2 class="section-title">Cần Hỗ Trợ <span class="neon">Nhanh?</span></h2>
+        <p class="section-desc">Đội ngũ Umia luôn sẵn sàng 24/7</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card reveal-item">
+          <i class="fas fa-comments"></i>
+          <h4>💬 Chat trực tiếp</h4>
+          <p>Hỗ trợ giải đáp tức thì với chuyên viên và Umiabot 24/7</p>
+          <a href="#" class="btn-sm ripple" onclick="event.preventDefault(); document.getElementById('floating-chat-trigger').click();">Bắt đầu chat</a>
+        </div>
+        <div class="support-card reveal-item">
+          <i class="fas fa-question-circle"></i>
+          <h4>❓ Câu hỏi thường gặp</h4>
+          <p>Tìm nhanh câu trả lời trong kho cơ sở dữ liệu câu hỏi FAQ</p>
+          <a href="hotro.html" class="btn-sm ripple">Xem FAQ</a>
+        </div>
+        <div class="support-card reveal-item">
+          <i class="fas fa-ticket-alt"></i>
+          <h4>🎫 Gửi yêu cầu hỗ trợ</h4>
+          <p>Gửi Ticket báo cáo sự cố kỹ thuật hoặc lỗi kích hoạt key game</p>
+          <a href="hotro.html" class="btn-sm ripple">Gửi yêu cầu</a>
+        </div>
+      </div>
+
+      <!-- Tagline niềm tin khách hàng -->
+      <div class="support-tagline reveal-item">Hơn 10.000+ yêu cầu đã xử lý</div>
+
+
+
+      <div class="section-footer-btn" style="text-align: center; margin-top: 40px;">
+        <a href="hotro.html" class="btn-primary ripple" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(0, 174, 255, 0.25);">
+          <i class="fas fa-info-circle"></i> Đến Trung Tâm Hỗ Trợ <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a href="#home" class="logo footer-logo">
+          <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+        </a>
+        <p class="footer-about">Cửa hàng game bản quyền hàng đầu Việt Nam. Chúng tôi cung cấp hàng nghìn tựa game chính hãng với giá tốt nhất.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fs-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fs-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com" target="_blank" class="fs-btn"><i class="fab fa-github"></i></a>
+          <a href="https://youtube.com" target="_blank" class="fs-btn"><i class="fab fa-youtube"></i></a>
+          <a href="https://discord.com" target="_blank" class="fs-btn"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Danh mục</h4>
+        <ul>
+          <li><a href="#hot-games">Game Hot</a></li>
+          <li><a href="#new-games">Game Mới</a></li>
+          <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Hỗ trợ</h4>
+        <ul>
+          <li><a href="hotro.html">Trung tâm hỗ trợ</a></li>
+          <li><a href="#">Hướng dẫn thanh toán</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Điều khoản dịch vụ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Thông tin sinh viên</h4>
+        <ul class="student-info">
+          <li><i class="fas fa-user"></i> <strong>Họ và tên:</strong> Nguyễn Anh Tuấn</li>
+          <li><i class="fas fa-phone"></i> <strong>SDT:</strong> 0868402972</li>
+          <li><i class="fas fa-graduation-cap"></i> <strong>Lớp:</strong> CD25TKDH</li>
+          <li><i class="fas fa-map-marker-alt"></i> <strong>Địa chỉ:</strong> 12 Nguyễn Văn Bảo, Gò Vấp, TP.HCM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span class="neon">Umia Game Store</span>. Tất cả quyền được bảo lưu.</p>
+      <p>Được xây dựng với <i class="fas fa-heart" style="color:#ff4d6d"></i> cho cộng đồng game thủ Việt Nam</p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="back-top" title="Lên đầu trang"><i class="fas fa-chevron-up"></i></button>
+
+  <div class="popup-overlay" id="login-popup">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup('login-popup')"><i class="fas fa-times"></i></button>
+      <div class="popup-logo"><i class="fas fa-gamepad"></i> UMIA<span class="neon">GAME</span></div>
+      <h3>Đăng nhập</h3>
+      
+      <form id="umia-login-inner-form">
+        <div class="form-group">
+          <label>Email hoặc tên đăng nhập</label>
+          <input type="text" id="login-username" placeholder="Email / Username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary ripple" style="width:100%">Đăng nhập</button>
+      </form>
+      
+      <p class="popup-link">Chưa có tài khoản? <a href="register.html" class="neon">Đăng ký ngay</a></p>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="success-popup">
+    <div class="popup-box success-box">
+      <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+      <h3>Đăng ký thành công!</h3>
+      <p>Chào mừng bạn đến với UmiaGame! Hãy kiểm tra email để xác nhận tài khoản và nhận 50.000 xu thưởng.</p>
+      <button class="btn-primary ripple" onclick="closePopup('success-popup')">Tuyệt vời!</button>
+    </div>
+  </div>
+
+  <div class="chatbot-container" id="chatbot-container">
+    <div class="chatbot-header">
+      <div class="bot-info">
+        <i class="fas fa-robot"></i>
+        <span>Umiabot <span class="online-dot"></span></span>
+      </div>
+      <button class="chat-close-btn" id="chat-close-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-msg">
+        <p>Chào bạn! Mình là Umiabot 🤖. Mình có thể giúp gì cho bạn hôm nay?</p>
+      </div>
+    </div>
+    <div class="chatbot-suggestions" id="chatbot-suggestions">
+      <button class="suggest-btn">Xin chào 👋</button>
+      <button class="suggest-btn">Cách mua game 🛒</button>
+      <button class="suggest-btn">Xem giá game 💰</button>
+      <button class="suggest-btn">Báo lỗi ⚠️</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+      <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Khung Chat nổi với các kênh hỗ trợ -->
+  <div class="floating-chat-container" id="floating-chat-container">
+    <div class="floating-chat-menu">
+      <a href="#" class="chat-channel-btn livechat" id="chat-btn-livechat">
+        <i class="fas fa-robot"></i>
+        <div class="btn-status-wrap">
+          <span>Live Chat (Umiabot)</span>
+          <span class="btn-badge-online">Đang online</span>
+        </div>
+      </a>
+      <a href="https://zalo.me/0901234567" target="_blank" class="chat-channel-btn zalo">
+        <i class="fas fa-comments"></i>
+        <div class="btn-status-wrap">
+          <span>Zalo Hỗ Trợ</span>
+          <span class="btn-status-time">Phản hồi &lt; 5 phút</span>
+        </div>
+      </a>
+      <a href="https://m.me/umiagamestore" target="_blank" class="chat-channel-btn messenger">
+        <i class="fab fa-facebook-messenger"></i>
+        <div class="btn-status-wrap">
+          <span>Facebook Messenger</span>
+          <span class="btn-status-time">Phản hồi &lt; 15 phút</span>
+        </div>
+      </a>
+    </div>
+    <button class="floating-chat-trigger ripple" id="floating-chat-trigger" title="Kênh chat hỗ trợ trực tuyến">
+      <div class="pulse-ring"></div>
+      <i class="fas fa-comments"></i>
+    </button>
+  </div>
+
+  <script src="scripts/game-detail-popup.js" charset="UTF-8"></script>
+  <script src="scripts/script.js" charset="UTF-8"></script>
+  <script src="scripts/comon.js" charset="UTF-8"></script>                             
+  
+  <script src="scripts/auth-manager.js" charset="UTF-8"></script>
+  <script src="scripts/auth-ui.js" charset="UTF-8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

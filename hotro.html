@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung Tâm Hỗ Trợ Khách Hàng – UmiaGame Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/auth.css" />
+  <link rel="stylesheet" href="styles/hotro.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Màn hình chờ tải trang -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <span class="loader-icon"><i class="fas fa-gamepad"></i></span>
+        <span class="loader-brand">UMIA<span class="neon">GAME</span></span>
+      </div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+      <p class="loader-text">Đang tải trải nghiệm gaming...</p>
+    </div>
+  </div>
+
+  <!-- Thanh tiến trình cuộn trang -->
+  <div id="scroll-progress"></div>
+
+  <!-- Thanh thông báo khuyến mãi chạy chữ -->
+  <div class="promo-ticker">
+    <div class="ticker-track">
+      <span>🔥 FLASH SALE – Giảm đến 90% hôm nay!</span>
+      <span>🎮 Cyberpunk 2077 giảm 70% – Chỉ còn 3 ngày!</span>
+      <span>⚡ Miễn phí vận chuyển key cho đơn từ 200K</span>
+      <span>🏆 Đăng ký thành viên – Nhận 50K xu thưởng!</span>
+      <span>🌟 Red Dead Redemption 2 giảm 60% – Giới hạn!</span>
+      <span>💎 Mua 2 game tặng 1 – Áp dụng đến hết tháng!</span>
+      <span>🔥 FLASH SALE – Giảm đến 90% hôm nay!</span>
+      <span>🎮 Cyberpunk 2077 giảm 70% – Chỉ còn 3 ngày!</span>
+      <span>⚡ Miễn phí vận chuyển key cho đơn từ 200K</span>
+      <span>🏆 Đăng ký thành viên – Nhận 50K xu thưởng!</span>
+    </div>
+  </div>
+
+  <!-- Thanh đầu trang Header -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html#home" class="logo">
+        <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+      </a>
+
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Tìm kiếm game..." autocomplete="off" />
+        <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+        <div class="search-dropdown" id="search-dropdown"></div>
+      </div>
+
+      <div class="auth-buttons">
+        <button class="btn-ghost" onclick="openPopup('login-popup')"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+        <button class="btn-neon" onclick="window.location.href='register.html'"><i class="fas fa-user-plus"></i> Đăng ký</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu" onclick="document.getElementById('navbar').classList.toggle('open'); this.classList.toggle('open');">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-link">Trang chủ</a>
+      <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+      <div class="nav-dropdown">
+        <a href="allgame.html" class="nav-link">Tất cả game <i class="fas fa-chevron-down dropdown-icon"></i></a>
+        <div class="dropdown-menu">
+          <a href="allgame.html?genre=all"><i class="fas fa-th-large"></i> Tất cả</a>
+          <a href="allgame.html?genre=RPG"><i class="fas fa-shield-alt"></i> RPG / Nhập vai</a>
+          <a href="allgame.html?genre=Action"><i class="fas fa-bolt"></i> Action / Hành động</a>
+          <a href="allgame.html?genre=FPS"><i class="fas fa-crosshairs"></i> FPS / Bắn súng</a>
+          <a href="allgame.html?genre=Adventure"><i class="fas fa-compass"></i> Adventure / Phiêu lưu</a>
+          <a href="allgame.html?genre=Horror"><i class="fas fa-ghost"></i> Horror / Kinh dị</a>
+          <a href="allgame.html?genre=Strategy"><i class="fas fa-chess-knight"></i> Strategy / Chiến thuật</a>
+          <a href="allgame.html?genre=Sport"><i class="fas fa-trophy"></i> Sport / Thể thao</a>
+        </div>
+      </div>
+      <a href="khuyenmai.html" class="nav-link">Khuyến mãi</a>
+      <a href="tintuc.html" class="nav-link">Tin tức</a>
+      <a href="hotro.html" class="nav-link active">Hỗ trợ</a>
+      <a href="lienhe.html" class="nav-link">Liên hệ</a>
+
+      <div class="nav-external">
+        <a href="https://store.steampowered.com" target="_blank" class="ext-link steam"><i class="fab fa-steam"></i> Steam</a>
+        <a href="https://store.epicgames.com" target="_blank" class="ext-link epic"><i class="fas fa-bolt"></i> Epic</a>
+        <a href="https://www.gog.com" target="_blank" class="ext-link gog"><i class="fas fa-gem"></i> GOG</a>
+        <a href="https://store.ubisoft.com" target="_blank" class="ext-link ubi"><i class="fas fa-shield-alt"></i> Ubisoft</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Nội dung chính của trang Hỗ trợ -->
+  <main class="support-page-container">
+
+    <!-- 1. Khu vực tìm kiếm chính -->
+    <section class="support-hero">
+      <div class="support-hero-content">
+        <div class="support-hero-tag">
+          <i class="fas fa-headset"></i> Trung Tâm Trợ Giúp Kỹ Thuật
+        </div>
+        <h1 class="support-hero-title">Chúng tôi có thể <span class="neon">giúp gì cho bạn?</span></h1>
+        <p class="support-hero-subtitle">Tìm câu trả lời cho các vấn đề kích hoạt game, thanh toán đơn hàng hoặc báo lỗi key game nhanh chóng 24/7.</p>
+        
+        <div class="support-search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="support-search" class="support-search-input" placeholder="Anh cần hỗ trợ gì? (Ví dụ: kích hoạt Steam, lỗi key, Momo...)" autocomplete="off" />
+          <button type="button" id="support-search-btn" class="support-search-btn">Tìm kiếm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Lưới liên kết nhanh -->
+    <section class="support-grid-menu">
+      <div class="support-menu-card" data-target="faq-section-panel">
+        <i class="fas fa-question-circle"></i>
+        <h4>FAQ thường gặp</h4>
+      </div>
+      <div class="support-menu-card" data-target="guides-section-panel">
+        <i class="fas fa-book-open"></i>
+        <h4>Hướng dẫn kích hoạt</h4>
+      </div>
+      <div class="support-menu-card" data-target="order-checker-panel">
+        <i class="fas fa-search-dollar"></i>
+        <h4>Kiểm tra đơn hàng</h4>
+      </div>
+      <div class="support-menu-card" data-target="forms-section-panel" data-action="ticket">
+        <i class="fas fa-ticket-alt"></i>
+        <h4>Gửi ticket hỗ trợ</h4>
+      </div>
+      <div class="support-menu-card" data-target="forms-section-panel" data-action="key-error">
+        <i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i>
+        <h4 style="color: var(--accent);">Báo lỗi key game</h4>
+      </div>
+      <div class="support-menu-card" data-target="warranty-section-panel">
+        <i class="fas fa-shield-alt"></i>
+        <h4>Chính sách bảo hành</h4>
+      </div>
+    </section>
+
+    <!-- 3. Bố cục chia hai cột -->
+    <div class="support-content-layout">
+      
+      <!-- Cột trái: Các chức năng chính -->
+      <div class="support-main-column">
+        
+        <!-- Chức năng 1: Tra cứu đơn đặt hàng -->
+        <section class="support-panel" id="order-checker-panel">
+          <div class="support-panel-header">
+            <h3 class="support-panel-title"><i class="fas fa-box-open"></i> Kiểm Tra Trạng Thái Đơn Hàng</h3>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
+            Nhập thông tin hóa đơn để xem trạng thái xử lý key game và nhận key kích hoạt ngay lập tức nếu đơn hàng đã hoàn thành.
+          </p>
+          
+          <div class="order-checker-box">
+            <form id="order-checker-form" class="order-checker-form">
+              <div class="form-field">
+                <label for="check-order-id">Mã đơn hàng <span class="req">*</span></label>
+                <input type="text" id="check-order-id" placeholder="Ví dụ: DH-KEY456" required />
+              </div>
+              <div class="form-field">
+                <label for="check-order-email">Email mua hàng <span class="req">*</span></label>
+                <input type="email" id="check-order-email" placeholder="Ví dụ: customer@gmail.com" required />
+              </div>
+              <button type="submit" class="btn-neon ripple" style="height: 48px; padding: 0 25px;">
+                <i class="fas fa-search"></i> Kiểm tra
+              </button>
+            </form>
+
+            <!-- Kết quả Trạng thái (Mặc định ẩn, hiển thị qua JS) -->
+            <div class="order-status-result" id="order-status-result">
+              <div class="order-result-info">
+                <span>Mã đơn: <strong id="res-order-id">DH-XXXXXX</strong></span>
+                <span>Sản phẩm: <strong id="res-game">Tên Game</strong></span>
+                <span>Ngày mua: <strong id="res-date">--/--/----</strong></span>
+              </div>
+
+              <!-- Tiến trình các bước (Stepper) -->
+              <div class="order-stepper">
+                <div class="order-progress-bar" id="order-progress-bar"></div>
+                
+                <div class="step" id="step-processing">
+                  <div class="step-icon"><i class="fas fa-spinner fa-spin-slow"></i></div>
+                  <div class="step-label">Đang xử lý</div>
+                </div>
+                <div class="step" id="step-delivered">
+                  <div class="step-icon"><i class="fas fa-key"></i></div>
+                  <div class="step-label">Đã giao key</div>
+                </div>
+                <div class="step" id="step-completed">
+                  <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                  <div class="step-label">Hoàn thành</div>
+                </div>
+              </div>
+
+              <!-- Bảng hiển thị nhận mã Game Key -->
+              <div class="order-key-delivery" id="order-key-box">
+                <h5><i class="fas fa-unlock-alt"></i> Key kích hoạt của bạn:</h5>
+                <div class="key-code-wrap">
+                  <span class="key-code" id="order-key-code">XXXX-YYYY-ZZZZ-WWWW</span>
+                  <button type="button" class="copy-key-btn" id="copy-key-btn" title="Copy Key">
+                    <i class="far fa-copy"></i> Copy
+                  </button>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; text-align: right;">
+                  <i class="fas fa-info-circle"></i> Vui lòng copy key và làm theo hướng dẫn kích hoạt bên dưới.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Chức năng 2: Danh sách câu hỏi FAQ xếp lớp (Accordion) -->
+        <section class="support-panel" id="faq-section-panel">
+          <div class="support-panel-header">
+            <h3 class="support-panel-title"><i class="fas fa-question-circle"></i> Câu Hỏi Thường Gặp (FAQ)</h3>
+          </div>
+
+          <div class="faq-category-tabs">
+            <button type="button" class="faq-tab-btn active" data-group="muahang">
+              <i class="fas fa-shopping-bag"></i> Mua hàng
+            </button>
+            <button type="button" class="faq-tab-btn" data-group="kichhoat">
+              <i class="fas fa-key"></i> Kích hoạt game
+            </button>
+            <button type="button" class="faq-tab-btn" data-group="taikhoan">
+              <i class="fas fa-user-cog"></i> Tài khoản
+            </button>
+          </div>
+
+          <!-- Nhóm FAQ 1: Mua hàng -->
+          <div class="faq-group-content active" id="faq-muahang">
+            <!-- THÀNH PHẦN BOOTSTRAP: Accordion (faq-muahang-accordion) -->
+            <div class="accordion" id="faq-muahang-accordion">
+              
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-mh1">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-mh1" aria-expanded="false" aria-controls="collapse-mh1">
+                    <h5>Cách mua game trên website UmiaGame?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-mh1" class="accordion-collapse collapse" aria-labelledby="heading-mh1" data-bs-parent="#faq-muahang-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>Để mua game trên cửa hàng của chúng tôi, quý khách vui lòng làm theo các bước:</p>
+                      <p>1. Tìm kiếm tựa game yêu thích và bấm <strong>Mua ngay</strong> hoặc <strong>Thêm vào giỏ hàng</strong>.</p>
+                      <p>2. Mở giỏ hàng, điền đầy đủ thông tin nhận key (email, số điện thoại) và chọn phương thức thanh toán.</p>
+                      <p>3. Hoàn tất chuyển khoản quét mã QR. Đơn hàng sẽ được duyệt tự động sau 1-3 phút.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-mh2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-mh2" aria-expanded="false" aria-controls="collapse-mh2">
+                    <h5>Website hỗ trợ những phương thức thanh toán nào?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-mh2" class="accordion-collapse collapse" aria-labelledby="heading-mh2" data-bs-parent="#faq-muahang-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>UmiaGame hỗ trợ đa dạng phương thức thanh toán nhanh 24/7 bảo mật cao:</p>
+                      <ul>
+                        <li>Ví điện tử: <strong>Momo</strong>, <strong>ZaloPay</strong>, <strong>ShopeePay</strong>.</li>
+                        <li>Cổng thanh toán: <strong>VNPay</strong> (Hỗ trợ thẻ ATM nội địa và QR Ngân hàng).</li>
+                        <li>Chuyển khoản ngân hàng trực tiếp qua mã QR thanh toán nhanh Napas247.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-mh3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-mh3" aria-expanded="false" aria-controls="collapse-mh3">
+                    <h5>Sau khi thanh toán thành công, bao lâu tôi sẽ nhận được key?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-mh3" class="accordion-collapse collapse" aria-labelledby="heading-mh3" data-bs-parent="#faq-muahang-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>Hệ thống của chúng tôi là tự động hoàn toàn. Ngay sau khi ngân hàng nhận được tiền:</p>
+                      <p>- Key game sẽ được gửi trực tiếp vào <strong>Email mua hàng</strong> của quý khách.</p>
+                      <p>- Hiển thị trực tiếp trong mục <strong>Kiểm tra đơn hàng</strong> trên website.</p>
+                      <p>- Thời gian giao key thông thường từ <strong>30 giây đến tối đa 3 phút</strong>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Nhóm FAQ 2: Kích hoạt game -->
+          <div class="faq-group-content" id="faq-kichhoat">
+            <!-- THÀNH PHẦN BOOTSTRAP: Accordion (faq-kichhoat-accordion) -->
+            <div class="accordion" id="faq-kichhoat-accordion">
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-kh1">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-kh1" aria-expanded="false" aria-controls="collapse-kh1">
+                    <h5>Làm thế nào để kích hoạt key game trên Steam?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-kh1" class="accordion-collapse collapse" aria-labelledby="heading-kh1" data-bs-parent="#faq-kichhoat-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>1. Mở ứng dụng Steam trên máy tính của bạn và đăng nhập.</p>
+                      <p>2. Ở góc dưới cùng bên trái, click vào nút <strong>+ Add a Game</strong> (Thêm game) và chọn <strong>Activate a Product on Steam...</strong> (Kích hoạt sản phẩm trên Steam).</p>
+                      <p>3. Dán mã Key game nhận được từ UmiaGame vào ô trống và nhấn <strong>Next</strong>. Game sẽ vĩnh viễn thuộc về thư viện Steam của bạn.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-kh2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-kh2" aria-expanded="false" aria-controls="collapse-kh2">
+                    <h5>Cách kích hoạt key game trên Epic Games Launcher?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-kh2" class="accordion-collapse collapse" aria-labelledby="heading-kh2" data-bs-parent="#faq-kichhoat-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>1. Mở Epic Games Launcher và chọn ảnh đại diện của bạn ở góc trên bên phải.</p>
+                      <p>2. Chọn mục <strong>Redeem Code</strong> (Đổi mã kích hoạt).</p>
+                      <p>3. Nhập mã key gồm 20 ký tự và click <strong>Redeem</strong>. Game sẽ được kích hoạt thành công trong mục Library của bạn.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-kh3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-kh3" aria-expanded="false" aria-controls="collapse-kh3">
+                    <h5>Làm sao kích hoạt key game trên Ubisoft Connect?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-kh3" class="accordion-collapse collapse" aria-labelledby="heading-kh3" data-bs-parent="#faq-kichhoat-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>1. Mở app Ubisoft Connect trên PC, click vào biểu tượng chiếc chìa khóa (Key) ở góc trên bên trái menu.</p>
+                      <p>2. Nhập mã key và click <strong>Activate</strong>.</p>
+                      <p>3. Game sẽ được mở khóa vĩnh viễn trong kho game của bạn.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Nhóm FAQ 3: Tài khoản -->
+          <div class="faq-group-content" id="faq-taikhoan">
+            <!-- THÀNH PHẦN BOOTSTRAP: Accordion (faq-taikhoan-accordion) -->
+            <div class="accordion" id="faq-taikhoan-accordion">
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-tk1">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tk1" aria-expanded="false" aria-controls="collapse-tk1">
+                    <h5>Tôi bị quên mật khẩu tài khoản thì phải làm sao?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-tk1" class="accordion-collapse collapse" aria-labelledby="heading-tk1" data-bs-parent="#faq-taikhoan-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>Tại khung đăng nhập, click chọn nút <strong>Quên mật khẩu?</strong>. Nhập địa chỉ Email đăng ký tài khoản của bạn. Hệ thống sẽ gửi một liên kết xác minh để đặt lại mật khẩu mới bảo mật.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-tk2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tk2" aria-expanded="false" aria-controls="collapse-tk2">
+                    <h5>Tôi có thể tự thay đổi địa chỉ email đăng ký không?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-tk2" class="accordion-collapse collapse" aria-labelledby="heading-tk2" data-bs-parent="#faq-taikhoan-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>Vì lý do bảo mật chống chiếm đoạt tài khoản khách hàng, quý khách không thể tự ý đổi email trong cài đặt profile.</p>
+                      <p>Nếu có nhu cầu thay đổi, vui lòng gửi một **Ticket hỗ trợ** kèm ảnh chụp căn cước hoặc hóa đơn mua hàng gần nhất để được kỹ thuật viên hỗ trợ đổi thủ công.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item accordion-item">
+                <div class="faq-question accordion-header" id="heading-tk3">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tk3" aria-expanded="false" aria-controls="collapse-tk3">
+                    <h5>Làm thế nào để kiểm tra lịch sử tất cả đơn hàng đã mua?</h5>
+                    <span class="faq-icon-toggle"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                </div>
+                <div id="collapse-tk3" class="accordion-collapse collapse" aria-labelledby="heading-tk3" data-bs-parent="#faq-taikhoan-accordion">
+                  <div class="faq-answer accordion-body">
+                    <div class="faq-answer-inner">
+                      <p>Sau khi đăng nhập thành công vào website, click chọn biểu tượng tài khoản cá nhân ở góc trên bên phải màn hình và chọn <strong>Lịch sử mua hàng</strong>. Tại đây, toàn bộ thông tin đơn hàng, giá tiền, ngày mua và mã key kích hoạt cũ đều được lưu trữ bảo mật.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Chức năng 3: Hướng dẫn kích hoạt game -->
+        <section class="support-panel" id="guides-section-panel">
+          <div class="support-panel-header">
+            <h3 class="support-panel-title"><i class="fas fa-book"></i> Hướng Dẫn Kích Hoạt Game Chi Tiết</h3>
+          </div>
+          
+          <div class="guide-tabs">
+            <button type="button" class="guide-tab-btn active steam" data-platform="steam">
+              <i class="fab fa-steam"></i> Steam
+            </button>
+            <button type="button" class="guide-tab-btn epic" data-platform="epic">
+              <i class="fas fa-bolt"></i> Epic Games
+            </button>
+            <button type="button" class="guide-tab-btn ubisoft" data-platform="ubisoft">
+              <i class="fas fa-shield-alt"></i> Ubisoft
+            </button>
+            <button type="button" class="guide-tab-btn ea" data-platform="ea">
+              <i class="fas fa-gamepad"></i> EA App
+            </button>
+            <button type="button" class="guide-tab-btn rockstar" data-platform="rockstar">
+              <i class="fas fa-star"></i> Rockstar
+            </button>
+          </div>
+
+          <!-- Hướng dẫn kích hoạt Steam -->
+          <article class="guide-article active" id="guide-steam">
+            <div class="guide-step-list">
+              <div class="guide-step">
+                <div class="guide-step-num">1</div>
+                <div class="guide-step-text">
+                  <h6>Mở tính năng kích hoạt trên Steam</h6>
+                  <p>Khởi động ứng dụng Steam trên máy tính. Click vào dòng <strong>Add a Game</strong> (hình dấu cộng) ở góc dưới cùng bên trái màn hình ứng dụng, sau đó chọn <strong>Activate a Product on Steam...</strong></p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">2</div>
+                <div class="guide-step-text">
+                  <h6>Đồng ý điều khoản Steam và Nhập Key</h6>
+                  <p>Bảng kích hoạt hiện ra, chọn <strong>Next</strong> và bấm <strong>I Agree</strong> để chấp nhận điều khoản. Nhập đoạn mã Key game (ví dụ: <code>XXXXX-YYYYY-ZZZZZ</code>) mà bạn nhận được từ UmiaGame Store vào ô Product Code.</p>
+                  
+                  <div class="guide-mock-frame">
+                    <div class="frame-window">
+                      <div class="window-header">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                        <span class="window-title">Product Activation - Steam</span>
+                      </div>
+                      <div class="window-content">
+                        <p style="font-size: 0.75rem; color: #fff;">Nhập mã kích hoạt game của bạn:</p>
+                        <input type="text" class="mock-input" value="ABCD-1234-EFGH-5678" readonly />
+                        <button type="button" class="mock-btn">Kích hoạt (Next)</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">3</div>
+                <div class="guide-step-text">
+                  <h6>Hoàn thành kích hoạt & Tải game</h6>
+                  <p>Hệ thống sẽ xác minh key. Sau khi hiển thị thông báo <strong>Activation Successful</strong>, game sẽ được thêm vào mục <strong>Library</strong> của bạn. Bấm Install để tải game và thưởng thức!</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hướng dẫn kích hoạt Epic Games -->
+          <article class="guide-article" id="guide-epic">
+            <div class="guide-step-list">
+              <div class="guide-step">
+                <div class="guide-step-num">1</div>
+                <div class="guide-step-text">
+                  <h6>Truy cập mục Đổi mã của Epic Games</h6>
+                  <p>Đăng nhập vào phần mềm Epic Games Launcher. Click vào biểu tượng Avatar tài khoản ở góc trên cùng bên phải và chọn mục <strong>Redeem Code</strong>.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">2</div>
+                <div class="guide-step-text">
+                  <h6>Nhập mã Key game Epic</h6>
+                  <p>Nhập mã key game nhận được từ đơn hàng của bạn vào ô nhập liệu. Mã Epic Games thường có định dạng 20 ký tự được ngăn cách bởi dấu gạch ngang.</p>
+                  
+                  <div class="guide-mock-frame" style="background: linear-gradient(135deg, #2a2a2a 0%, #111 100%);">
+                    <div class="frame-window">
+                      <div class="window-header">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                        <span class="window-title">Redeem Code - Epic Games</span>
+                      </div>
+                      <div class="window-content">
+                        <p style="font-size: 0.75rem; color: #00df6d; font-weight: 600;">EPIC REDEEM CODE</p>
+                        <input type="text" class="mock-input" value="A1B2C-D3E4F-G5H6I-J7K8L" readonly style="border-color: #00df6d;" />
+                        <button type="button" class="mock-btn" style="background: #00df6d; color: #000;">Redeem</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">3</div>
+                <div class="guide-step-text">
+                  <h6>Kích hoạt thành công</h6>
+                  <p>Sau khi bấm <strong>Redeem</strong>, game sẽ được cấp phép vào tài khoản của bạn vĩnh viễn. Mở danh sách game trong tab <strong>Library</strong> của launcher và nhấn cài đặt.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hướng dẫn kích hoạt Ubisoft -->
+          <article class="guide-article" id="guide-ubisoft">
+            <div class="guide-step-list">
+              <div class="guide-step">
+                <div class="guide-step-num">1</div>
+                <div class="guide-step-text">
+                  <h6>Mở tính năng kích hoạt trong Ubisoft Connect</h6>
+                  <p>Mở và đăng nhập phần mềm Ubisoft Connect trên máy tính của bạn. Chọn biểu tượng <strong>chìa khóa</strong> ở thanh công cụ phía trên bên trái màn hình ứng dụng.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">2</div>
+                <div class="guide-step-text">
+                  <h6>Nhập mã CD Key</h6>
+                  <p>Nhập mã key game nhận được từ UmiaGame Store vào khung trống và nhấn <strong>Activate</strong> để liên kết game vào tài khoản Ubisoft của bạn.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">3</div>
+                <div class="guide-step-text">
+                  <h6>Kiểm tra Game Library</h6>
+                  <p>Một popup xác nhận thành công sẽ xuất hiện. Trò chơi sẽ hiển thị trong danh mục <strong>Games</strong> của ứng dụng, sẵn sàng để tải xuống bất cứ lúc nào.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hướng dẫn kích hoạt EA App -->
+          <article class="guide-article" id="guide-ea">
+            <div class="guide-step-list">
+              <div class="guide-step">
+                <div class="guide-step-num">1</div>
+                <div class="guide-step-text">
+                  <h6>Đăng nhập EA App và mở thư viện</h6>
+                  <p>Mở EA App (trước đây là Origin) trên PC và đăng nhập tài khoản EA của bạn. Click vào mục <strong>My Collection</strong> ở menu bên trái.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">2</div>
+                <div class="guide-step-text">
+                  <h6>Bấm Redeem Code và điền mã key</h6>
+                  <p>Góc bên phải màn hình thư viện, bấm vào nút <strong>Redeem Code</strong>. Nhập mã key và làm theo hướng dẫn xác nhận của EA.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">3</div>
+                <div class="guide-step-text">
+                  <h6>Bắt đầu tải game</h6>
+                  <p>Sau khi hệ thống EA khớp mã, tựa game sẽ hiển thị trong bộ sưu tập của bạn. Click tải game để bắt đầu chơi.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hướng dẫn kích hoạt Rockstar -->
+          <article class="guide-article" id="guide-rockstar">
+            <div class="guide-step-list">
+              <div class="guide-step">
+                <div class="guide-step-num">1</div>
+                <div class="guide-step-text">
+                  <h6>Mở Rockstar Games Launcher</h6>
+                  <p>Khởi động Rockstar Games Launcher và đăng nhập tài khoản Rockstar Social Club của bạn. Click vào biểu tượng Avatar ở góc trên bên phải màn hình và chọn <strong>Redeem Code</strong>.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">2</div>
+                <div class="guide-step-text">
+                  <h6>Dán mã Rockstar Activation Code</h6>
+                  <p>Dán mã key game nhận được từ UmiaGame Store vào ô nhập mã của Social Club và nhấn <strong>Check</strong>.</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-num">3</div>
+                <div class="guide-step-text">
+                  <h6>Xác nhận kích hoạt game</h6>
+                  <p>Hệ thống sẽ hiển thị tên game để bạn kiểm tra lần cuối. Xác nhận và game sẽ có mặt trong tài khoản của bạn để tải xuống chơi.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Chức năng 4: Chính sách bảo hành -->
+        <section class="support-panel" id="warranty-section-panel">
+          <div class="support-panel-header">
+            <h3 class="support-panel-title"><i class="fas fa-shield-alt"></i> Chính Sách Bảo Hành Linh Hoạt</h3>
+          </div>
+          
+          <div class="warranty-grid">
+            <div class="warranty-card">
+              <div class="warranty-header">
+                <i class="fas fa-check-double"></i>
+                <h5>Cam Kết Bản Quyền 100%</h5>
+              </div>
+              <p>Mọi key game bán ra tại UmiaGame Store đều là key chính hãng 100% được lấy trực tiếp từ nhà phát hành hoặc đại lý phân phối chính thức của Steam, Epic, EA...</p>
+            </div>
+
+            <div class="warranty-card">
+              <div class="warranty-header">
+                <i class="fas fa-tools"></i>
+                <h5>Bảo Hành Lỗi Kích Hoạt</h5>
+              </div>
+              <p>Bảo hành 1 đổi 1 hoặc hoàn tiền 100% ngay lập tức nếu mã key gặp lỗi khi kích hoạt (như key trùng, key không đúng khu vực Việt Nam hoặc key bị vô hiệu hóa).</p>
+            </div>
+
+            <div class="warranty-card">
+              <div class="warranty-header">
+                <i class="fas fa-exchange-alt"></i>
+                <h5>Hỗ Trợ Đổi Hàng Chưa Dùng</h5>
+              </div>
+              <p>Nếu lỡ mua nhầm game nhưng chưa bấm xem/kích hoạt key, bạn có thể gửi ticket yêu cầu hỗ trợ đổi sang tựa game khác trong vòng 24 giờ kể từ lúc thanh toán.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feature 5: Support Tickets & Key Error Forms -->
+        <section class="support-panel" id="forms-section-panel">
+          <div class="support-panel-header">
+            <h3 class="support-panel-title"><i class="fas fa-envelope-open-text"></i> Liên Hệ Hỗ Trợ Trực Tuyến</h3>
+          </div>
+
+          <div class="forms-tabs">
+            <button type="button" class="form-tab-btn active" data-type="ticket">
+              <i class="fas fa-ticket-alt"></i> Gửi Ticket hỗ trợ
+            </button>
+            <button type="button" class="form-tab-btn error-mode" data-type="key-error">
+              <i class="fas fa-exclamation-triangle"></i> Báo lỗi key game
+            </button>
+          </div>
+
+          <!-- Form Content 1: Ticket -->
+          <div class="support-form-content active" id="form-ticket">
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+              Gửi yêu cầu hỗ trợ nếu bạn có câu hỏi chung về đơn hàng, tài khoản, lỗi nạp tiền hoặc lỗi giao dịch.
+            </p>
+            
+            <!-- BOOTSTRAP FORM & GRID: Using Bootstrap form-control and row/col grid layout -->
+            <form id="ticket-inner-form" class="needs-validation" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6 form-field">
+                  <label for="ticket-name" class="form-label">Họ và tên của bạn <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="ticket-name" placeholder="Ví dụ: Nguyễn Anh Tuấn" required />
+                </div>
+                <div class="col-12 col-md-6 form-field">
+                  <label for="ticket-email" class="form-label">Địa chỉ Email liên hệ <span class="req">*</span></label>
+                  <input type="email" class="form-control" id="ticket-email" placeholder="Ví dụ: anhtuan@gmail.com" required />
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6 form-field">
+                  <label for="ticket-order-id" class="form-label">Mã đơn hàng liên quan (nếu có)</label>
+                  <input type="text" class="form-control" id="ticket-order-id" placeholder="Ví dụ: DH-VUI123" />
+                </div>
+                <div class="col-12 col-md-6 form-field">
+                  <label for="ticket-issue" class="form-label">Vấn đề cần hỗ trợ <span class="req">*</span></label>
+                  <select id="ticket-issue" class="form-select" required>
+                    <option value="purchase">Lỗi thanh toán / Mua hàng</option>
+                    <option value="activation">Lỗi kích hoạt game</option>
+                    <option value="account">Vấn đề tài khoản UmiaGame</option>
+                    <option value="other">Yêu cầu hỗ trợ khác</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3 form-field">
+                <label for="ticket-desc" class="form-label">Mô tả chi tiết yêu cầu hỗ trợ <span class="req">*</span></label>
+                <textarea id="ticket-desc" class="form-control" rows="5" placeholder="Vui lòng cung cấp chi tiết lỗi bạn gặp phải để kỹ thuật viên xử lý nhanh nhất..." required></textarea>
+              </div>
+
+              <div class="mb-4 form-group-wrap">
+                <label class="form-label" style="display:block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;">
+                  Ảnh chụp màn hình lỗi (Không bắt buộc)
+                </label>
+                <div class="file-dropzone" id="ticket-dropzone">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Kéo và thả ảnh chụp màn hình lỗi vào đây hoặc click để chọn ảnh</p>
+                  <span>Hỗ trợ định dạng hình ảnh PNG, JPG, JPEG</span>
+                  <input type="file" style="display: none;" accept="image/*" multiple />
+                </div>
+                <div class="file-list-preview" id="ticket-file-list"></div>
+              </div>
+
+              <button type="submit" class="btn-submit-support ripple">
+                <i class="fas fa-paper-plane"></i> Gửi Ticket hỗ trợ
+              </button>
+            </form>
+          </div>
+
+          <!-- Form Content 2: Key Error Report -->
+          <div class="support-form-content" id="form-key-error">
+            <!-- BOOTSTRAP COMPONENT: Alert -->
+            <div class="alert alert-danger border-secondary bg-dark-subtle text-light mb-4" role="alert">
+              <span class="fw-bold fs-6 d-flex align-items-center gap-2 text-danger">
+                <i class="fas fa-exclamation-triangle"></i> Yêu cầu bắt buộc đối với Báo lỗi key game:
+              </span>
+              <p class="small text-muted mt-2 mb-0" style="line-height: 1.5;">
+                Quý khách vui lòng cung cấp **Ảnh chụp màn hình Key game bị lỗi** và **Ảnh chụp màn hình thông báo lỗi** từ launcher game (Steam/Epic) để được hệ thống tự động xử lý đổi key hoặc bảo hành tức thì.
+              </p>
+            </div>
+
+            <!-- BOOTSTRAP FORM & GRID: Using Bootstrap form-control and row/col grid layout -->
+            <form id="key-error-inner-form" class="needs-validation" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6 form-field">
+                  <label for="err-game-name" class="form-label">Tên game gặp lỗi key <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="err-game-name" placeholder="Ví dụ: Black Myth Wukong" required />
+                </div>
+                <div class="col-12 col-md-6 form-field">
+                  <label for="err-key-code" class="form-label">Đoạn mã Key game bị lỗi <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="err-key-code" placeholder="Ví dụ: WUKONG-8K9B-7YTR-2026" required />
+                </div>
+              </div>
+
+              <div class="mb-3 form-field">
+                <label for="err-desc" class="form-label">Chi tiết thông báo lỗi nhận được</label>
+                <textarea id="err-desc" class="form-control" rows="4" placeholder="Ví dụ: Hệ thống Steam báo key đã kích hoạt trên một tài khoản khác..."></textarea>
+              </div>
+
+              <div class="mb-4 form-group-wrap">
+                <label class="form-label" style="display:block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;">
+                  Ảnh chụp màn hình thông báo lỗi kích hoạt & Ảnh chụp key <span class="req">*</span>
+                </label>
+                <div class="file-dropzone" id="key-error-dropzone">
+                  <i class="fas fa-camera" style="color: var(--accent);"></i>
+                  <p style="color: var(--text-primary); font-weight: 600;">Kéo & Thả ảnh lỗi vào đây hoặc click để chọn ảnh</p>
+                  <span>(Bắt buộc tải ảnh lên để được duyệt bảo hành tự động)</span>
+                  <input type="file" style="display: none;" accept="image/*" multiple required />
+                </div>
+                <div class="file-list-preview" id="key-error-file-list"></div>
+              </div>
+
+              <button type="submit" class="btn-submit-support error-btn ripple">
+                <i class="fas fa-bug"></i> 🚨 Gửi báo lỗi Key để đổi mã
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Sidebar Info -->
+      <aside class="support-sidebar-column">
+        
+        <!-- Sidebar Block 1: Contact Area -->
+        <div class="sidebar-info-box" id="contact-info-panel">
+          <h5><i class="fas fa-headset"></i> Kênh Liên Hệ Trực Tiếp</h5>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; line-height: 1.5;">
+            Nếu bạn cần giải quyết khẩn cấp, vui lòng kết nối trực tiếp với CSKH của chúng tôi qua các kênh sau:
+          </p>
+
+          <div class="contact-channels">
+            <a href="tel:18001234" class="channel-item">
+              <div class="channel-icon phone"><i class="fas fa-phone-alt"></i></div>
+              <div class="channel-details">
+                <span class="channel-name">Hotline 24/7 (Miễn phí)</span>
+                <span class="channel-value">1800 1234</span>
+              </div>
+            </a>
+
+            <a href="mailto:support@umiagame.vn" class="channel-item">
+              <div class="channel-icon email"><i class="fas fa-envelope"></i></div>
+              <div class="channel-details">
+                <span class="channel-name">Email hỗ trợ kỹ thuật</span>
+                <span class="channel-value">support@umiagame.vn</span>
+              </div>
+            </a>
+
+            <a href="https://zalo.me/0901234567" target="_blank" class="channel-item">
+              <div class="channel-icon zalo"><i class="fas fa-comments"></i></div>
+              <div class="channel-details">
+                <span class="channel-name">Zalo CSKH (Phản hồi &lt; 5 phút)</span>
+                <span class="channel-value">0901 234 567</span>
+              </div>
+            </a>
+
+            <a href="https://m.me/umiagamestore" target="_blank" class="channel-item">
+              <div class="channel-icon fb"><i class="fab fa-facebook-messenger"></i></div>
+              <div class="channel-details">
+                <span class="channel-name">Facebook Messenger CSKH</span>
+                <span class="channel-value">fb.com/umiagamestore</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar Block 2: Service Commitment Info -->
+        <div class="sidebar-info-box">
+          <h5><i class="fas fa-clock"></i> Thời Gian Làm Việc</h5>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; list-style-type: none;">
+            <li><i class="far fa-calendar-alt" style="color: var(--neon-cyan); margin-right: 8px;"></i> Thứ 2 – Chủ nhật (Hỗ trợ 24/7)</li>
+            <li><i class="far fa-clock" style="color: var(--neon-cyan); margin-right: 8px;"></i> Nhân viên trực chat: 08:00 – 24:00</li>
+            <li><i class="fas fa-ticket-alt" style="color: var(--neon-cyan); margin-right: 8px;"></i> Xử lý Ticket lỗi key: 08:00 – 22:00</li>
+          </ul>
+          <div style="background: rgba(0, 174, 255, 0.05); border: 1px solid rgba(0, 174, 255, 0.15); padding: 12px; border-radius: var(--radius-sm); margin-top: 15px; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted);">
+            <strong style="color: var(--text-primary);"><i class="fas fa-shield-alt"></i> Lưu ý:</strong> Đối với các yêu cầu gửi ngoài khung giờ trực tuyến, CSKH sẽ hỗ trợ bạn sớm nhất vào 08:00 sáng ngày hôm sau.
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Chân trang (Footer) -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a href="index.html#home" class="logo footer-logo">
+          <img src="images/logo.svg" alt="UMIAGAME Logo" class="logo-img">
+        </a>
+        <p class="footer-about">Cửa hàng game bản quyền hàng đầu Việt Nam. Chúng tôi cung cấp hàng nghìn tựa game chính hãng với giá tốt nhất.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" class="fs-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="fs-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com" target="_blank" class="fs-btn"><i class="fab fa-github"></i></a>
+          <a href="https://youtube.com" target="_blank" class="fs-btn"><i class="fab fa-youtube"></i></a>
+          <a href="https://discord.com" target="_blank" class="fs-btn"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Danh mục</h4>
+        <ul>
+          <li><a href="index.html#hot-games">Game Hot</a></li>
+          <li><a href="index.html#new-games">Game Mới</a></li>
+          <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Hỗ trợ</h4>
+        <ul>
+          <li><a href="hotro.html">Trung tâm hỗ trợ</a></li>
+          <li><a href="#">Hướng dẫn thanh toán</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Điều khoản dịch vụ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Thông tin sinh viên</h4>
+        <ul class="student-info">
+          <li><i class="fas fa-user"></i> <strong>Họ và tên:</strong> Nguyễn Anh Tuấn</li>
+          <li><i class="fas fa-phone"></i> <strong>SDT:</strong> 0868402972</li>
+          <li><i class="fas fa-graduation-cap"></i> <strong>Lớp:</strong> CD25TKDH</li>
+          <li><i class="fas fa-map-marker-alt"></i> <strong>Địa chỉ:</strong> 12 Nguyễn Văn Bảo, Gò Vấp, TP.HCM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span class="neon">Umia Game Store</span>. Tất cả quyền được bảo lưu.</p>
+      <p>Được xây dựng với <i class="fas fa-heart" style="color:#ff4d6d"></i> cho cộng đồng game thủ Việt Nam</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-top" id="back-top" title="Lên đầu trang"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- Login Popup -->
+  <div class="popup-overlay" id="login-popup">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup('login-popup')"><i class="fas fa-times"></i></button>
+      <div class="popup-logo"><i class="fas fa-gamepad"></i> UMIA<span class="neon">GAME</span></div>
+      <h3>Đăng nhập</h3>
+      
+      <form id="umia-login-inner-form">
+        <div class="form-group">
+          <label>Email hoặc tên đăng nhập</label>
+          <input type="text" id="login-username" placeholder="Email / Username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary ripple" style="width:100%">Đăng nhập</button>
+      </form>
+      
+      <p class="popup-link">Chưa có tài khoản? <a href="register.html" class="neon">Đăng ký ngay</a></p>
+    </div>
+  </div>
+
+  <!-- Chatbot Container -->
+  <div class="chatbot-container" id="chatbot-container">
+    <div class="chatbot-header">
+      <div class="bot-info">
+        <i class="fas fa-robot"></i>
+        <span>Umiabot <span class="online-dot"></span></span>
+      </div>
+      <button class="chat-close-btn" id="chat-close-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-msg">
+        <p>Chào bạn! Mình là Umiabot 🤖. Mình có thể giúp gì cho bạn hôm nay?</p>
+      </div>
+    </div>
+    <div class="chatbot-suggestions" id="chatbot-suggestions">
+      <button class="suggest-btn">Xin chào 👋</button>
+      <button class="suggest-btn">Cách mua game 🛒</button>
+      <button class="suggest-btn">Xem giá game 💰</button>
+      <button class="suggest-btn">Báo lỗi ⚠️</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+      <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Khung Chat nổi với các kênh hỗ trợ -->
+  <div class="floating-chat-container" id="floating-chat-container">
+    <div class="floating-chat-menu">
+      <a href="#" class="chat-channel-btn livechat" id="chat-btn-livechat">
+        <i class="fas fa-robot"></i>
+        <div class="btn-status-wrap">
+          <span>Live Chat (Umiabot)</span>
+          <span class="btn-badge-online">Đang online</span>
+        </div>
+      </a>
+      <a href="https://zalo.me/0901234567" target="_blank" class="chat-channel-btn zalo">
+        <i class="fas fa-comments"></i>
+        <div class="btn-status-wrap">
+          <span>Zalo Hỗ Trợ</span>
+          <span class="btn-status-time">Phản hồi &lt; 5 phút</span>
+        </div>
+      </a>
+      <a href="https://m.me/umiagamestore" target="_blank" class="chat-channel-btn messenger">
+        <i class="fab fa-facebook-messenger"></i>
+        <div class="btn-status-wrap">
+          <span>Facebook Messenger</span>
+          <span class="btn-status-time">Phản hồi &lt; 15 phút</span>
+        </div>
+      </a>
+    </div>
+    <button class="floating-chat-trigger ripple" id="floating-chat-trigger" title="Kênh chat hỗ trợ trực tuyến">
+      <div class="pulse-ring"></div>
+      <i class="fas fa-comments"></i>
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts/script.js" charset="UTF-8"></script>
+  <script src="scripts/game-detail-popup.js" charset="UTF-8"></script>
+  <script src="scripts/comon.js" charset="UTF-8"></script>
+  <script src="scripts/hotro.js" charset="UTF-8"></script>
+  <script src="scripts/auth-manager.js" charset="UTF-8"></script>
+  <script src="scripts/auth-ui.js" charset="UTF-8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+﻿/* ============================================================
+   Cửa hàng UmiaGame – allgame.css
+   Định dạng giao diện riêng cho Trang tất cả game
+   ============================================================ */
+
+/* --- Khu vực Game nổi bật --- */
+.featured-games-wrap {
+  margin-bottom: 50px;
+}
+
+/* --- Thẻ game nổi bật chính (1 game rộng toàn màn hình) --- */
+.featured-hero-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 420px;
+  background: var(--card);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.featured-hero-card:hover {
+  border-color: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.featured-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.featured-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.featured-hero-card:hover .featured-hero-bg img {
+  transform: scale(1.03);
+}
+
+.featured-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, 
+    rgba(11, 18, 32, 0.98) 0%, 
+    rgba(11, 18, 32, 0.85) 45%, 
+    rgba(11, 18, 32, 0.2) 100%);
+  z-index: 2;
+}
+
+.featured-hero-body {
+  position: relative;
+  z-index: 3;
+  max-width: 600px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.featured-hero-tag-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.featured-hero-badge {
+  background: linear-gradient(135deg, var(--accent), #ff758f);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(255, 77, 109, 0.35);
+}
+
+.featured-hero-genre {
+  color: var(--neon-cyan);
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.featured-hero-title {
+  font-family: var(--font-brand);
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  transition: color var(--transition);
+  text-transform: uppercase;
+}
+
+.featured-hero-card:hover .featured-hero-title {
+  color: var(--neon-blue);
+}
+
+.featured-hero-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.featured-hero-price .old {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  font-size: 1.1rem;
+}
+
+.featured-hero-price .new {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(0, 174, 255, 0.3);
+}
+
+.featured-hero-price .discount {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 8px rgba(255, 77, 109, 0.25);
+}
+
+.featured-hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.featured-hero-actions .btn-buy-hero {
+  background: linear-gradient(135deg, var(--neon-blue), var(--purple));
+  color: #fff;
+  font-weight: 700;
+  font-family: var(--font-brand);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 174, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.featured-hero-actions .btn-buy-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 174, 255, 0.45), var(--glow-purple);
+}
+
+.featured-hero-actions .btn-detail-hero {
+  border: 1px solid var(--border);
+  background: rgba(19, 28, 46, 0.6);
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-brand);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.featured-hero-actions .btn-detail-hero:hover {
+  border-color: var(--neon-blue);
+  background: rgba(19, 28, 46, 0.9);
+  transform: translateY(-2px);
+}
+
+/* --- Lưới game phụ nổi bật (4 game nhỏ bên dưới) --- */
+.featured-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* --- Đường kẻ phân cách --- */
+.ag-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(0, 174, 255, 0.25) 20%, 
+    rgba(0, 174, 255, 0.25) 80%, 
+    transparent);
+  margin: 36px 0;
+}
+
+/* --- Khu vực nút Tải thêm --- */
+.ag-load-more-wrap {
+  text-align: center;
+  margin: 40px 0 20px;
+}
+
+#ag-load-more {
+  background: linear-gradient(135deg, var(--deep-blue), rgba(19, 28, 46, 0.8));
+  border: 1px solid var(--border);
+  color: #fff;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.5px;
+  padding: 12px 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+#ag-load-more:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-2px);
+}
+
+#ag-load-more:active {
+  transform: translateY(0);
+}
+
+#ag-load-more.loading {
+  pointer-events: none;
+  opacity: 0.8;
+  border-color: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* --- ĐIỂM ĐÁP ỨNG (RESPONSIVE BREAKPOINTS) --- */
+@media (max-width: 992px) {
+  .featured-hero-card {
+    min-height: 360px;
+  }
+  
+  .featured-hero-body {
+    padding: 36px;
+    max-width: 500px;
+  }
+
+  .featured-hero-title {
+    font-size: 2.2rem;
+  }
+
+  .featured-sub-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .featured-hero-card {
+    min-height: 300px;
+  }
+
+  .featured-hero-overlay {
+    background: linear-gradient(to top, 
+      rgba(11, 18, 32, 0.99) 0%, 
+      rgba(11, 18, 32, 0.8) 60%, 
+      rgba(11, 18, 32, 0.4) 100%);
+  }
+
+  .featured-hero-card {
+    align-items: flex-end;
+  }
+
+  .featured-hero-body {
+    padding: 24px;
+    max-width: 100%;
+  }
+
+  .featured-hero-title {
+    font-size: 1.8rem;
+  }
+
+  .featured-hero-price .new {
+    font-size: 1.4rem;
+  }
+
+  .featured-hero-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .featured-hero-actions button,
+  .featured-hero-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .featured-sub-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
